@@ -48,11 +48,18 @@ const { page } = Astro.props as any;
 </Common>
 <style>
   .container {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    column-count: 3;
+    column-gap: 1rem;
+  }
+  .container a {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 1rem;
+    break-inside: avoid;
   }
   .illust {
-    width: 80%;
+    display: block;
+    width: 100%;
     height: auto;
   }
   .illust:hover {
@@ -60,11 +67,7 @@ const { page } = Astro.props as any;
   }
   @media (max-width: 600px) {
     .container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-    .illust {
-      width: 100%;
+      column-count: 2;
     }
   }
 </style>
